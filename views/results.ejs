@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&display=swap"
+        rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #fee2e2 100%);
+            color: #7c2d12;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #7c2d12 0%, #5c1609 100%);
+                color: #fef3c7;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .results-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            overflow: hidden;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .results-card {
+                background: #451a03;
+                border-color: rgba(255, 255, 255, 0.1);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, #DC2626 0%, #F59E0B 100%);
+            color: white;
+            padding: 40px 24px;
+            text-align: center;
+        }
+
+        .results-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .results-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .results-content {
+            padding: 40px;
+        }
+
+        .answer-item {
+            margin-bottom: 32px;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #cbd5e0;
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .answer-item {
+                background: #1a202c;
+                border-left-color: #4a5568;
+            }
+        }
+
+        .answer-item.correct {
+            border-left-color: #48bb78;
+            background: #f0fdf4;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .answer-item.correct {
+                background: #1e3a1f;
+            }
+        }
+
+        .answer-item.incorrect {
+            border-left-color: #f56565;
+            background: #fef2f2;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .answer-item.incorrect {
+                background: #3d1f1f;
+            }
+        }
+
+        .answer-number {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #DC2626 0%, #F59E0B 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .answer-question {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #2d3748;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .answer-question {
+                color: #e2e8f0;
+            }
+        }
+
+        .answer-row {
+            font-size: 14px;
+            margin: 8px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .answer-label {
+            min-width: 80px;
+            font-weight: 500;
+            color: #718096;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .answer-label {
+                color: #a0aec0;
+            }
+        }
+
+        .answer-value {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .answer-icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .action-buttons {
+                border-top-color: #4a5568;
+            }
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #DC2626 0%, #F59E0B 100%);
+            color: white;
+            min-width: 120px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .btn-secondary {
+                background: #4a5568;
+                color: #e2e8f0;
+            }
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        @media (max-width: 640px) {
+            .results-header {
+                padding: 24px 16px;
+            }
+
+            .results-content {
+                padding: 24px;
+            }
+
+            .results-title {
+                font-size: 24px;
+            }
+
+            .score-display {
+                font-size: 40px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="results-card">
+            <!-- Header -->
+            <div class="results-header">
+                <div class="results-title">Quiz Results</div>
+                <div class="score-display" id="scoreDisplay">0/5</div>
+                <div class="results-subtitle">All your answers are recorded</div>
+            </div>
+
+            <!-- Content -->
+            <div class="results-content">
+                <div id="answersContainer"></div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" onclick="retakeQuiz()">Retake Quiz</button>
+                    <button class="btn btn-primary" onclick="backToHome()">Back Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const visitorId = urlParams.get('visitor_id');
+
+        if (!visitorId) {
+            window.location.href = '/intro';
+        }
+
+        // Load and display results
+        window.addEventListener('DOMContentLoaded', loadResults);
+
+        function loadResults() {
+            fetch(`/api/result/${visitorId}`)
+                .then(response => response.json())
+                .then(answers => {
+                    displayResults(answers);
+                })
+                .catch(error => {
+                    console.error('Error loading results:', error);
+                    document.getElementById('answersContainer').innerHTML = '<p>Error loading results</p>';
+                });
+        }
+
+        function displayResults(answers) {
+            const container = document.getElementById('answersContainer');
+            let correctCount = 0;
+
+            // Create a map of answers by question_id
+            const answerMap = {};
+            answers.forEach(answer => {
+                answerMap[answer.question_id] = answer;
+            });
+
+            // Fetch questions to show full details
+            fetch('/api/questions')
+                .then(response => response.json())
+                .then(questions => {
+                    container.innerHTML = '';
+
+                    questions.forEach((question, index) => {
+                        const answer = answerMap[question._id];
+                        const isCorrect = answer && answer.answer === question.correct_answer;
+
+                        if (isCorrect) correctCount++;
+
+                        const answerDiv = document.createElement('div');
+                        answerDiv.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                        answerDiv.style.animationDelay = (index * 100) + 'ms';
+
+                        const statusIcon = isCorrect ? '✓' : '✕';
+                        const statusText = isCorrect ? 'Correct' : 'Incorrect';
+
+                        answerDiv.innerHTML = `
+                            <div class="answer-number">${index + 1}</div>
+                            <div class="answer-question">${question.question_text}</div>
+                            <div class="answer-row">
+                                <span class="answer-label">Your answer:</span>
+                                <span class="answer-value">${answer ? answer.answer : 'Not answered'}</span>
+                            </div>
+                            ${!isCorrect ? `
+                                <div class="answer-row">
+                                    <span class="answer-label">Correct:</span>
+                                    <span class="answer-value">${question.correct_answer}</span>
+                                </div>
+                            ` : ''}
+                            <div class="answer-row" style="margin-top: 12px; font-weight: 600;">
+                                <span class="answer-icon" style="color: ${isCorrect ? '#48bb78' : '#f56565'};">${statusIcon}</span>
+                                <span style="color: ${isCorrect ? '#48bb78' : '#f56565'};">${statusText}</span>
+                            </div>
+                        `;
+
+                        container.appendChild(answerDiv);
+                    });
+
+                    // Update score
+                    document.getElementById('scoreDisplay').textContent = `${correctCount}/${questions.length}`;
+                });
+        }
+
+        function retakeQuiz() {
+            // Create new session
+            fetch('/api/start', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    window.location.href = '/quiz?visitor_id=' + data.visitor_id;
+                })
+                .catch(error => console.error('Error:', error));
+        }
+
+        function backToHome() {
+            window.location.href = '/intro';
+        }
+    </script>
+</body>
+
+</html>
